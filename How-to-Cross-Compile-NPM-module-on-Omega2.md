@@ -20,13 +20,16 @@ $ ./scripts/feeds update -a
 $ make tools/install 
 $ make toolchain/install 
 ```
-* npm install build from source
+* Install npm. I used npm 2.15.5 (node v4.4.5 is available via `opkg` on the omega). 
 ```
-$ cd ../mytest
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
 $ nvm install 4.4.5 32
+```
+* do a standard npm install to build from source (remember to target mipsel architecture) 
+```
+$ cd ../mytest
 $ export CC="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-gcc"
 $ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-g++"
 $ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
-$ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 -v
+$ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbose
 ```
