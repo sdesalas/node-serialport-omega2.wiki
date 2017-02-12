@@ -20,7 +20,7 @@ $ ./scripts/feeds update -a
 $ make tools/install 
 $ make toolchain/install 
 ```
-5) Install npm. I used npm 2.15.5 (node v4.4.5 is available via `opkg` on the omega). 
+5) Install npm on the Ubuntu box. I used npm 2.15.5 (node v4.4.5 is available via `opkg` on the omega). 
 ```
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
 $ nvm install 4.4.5 32
