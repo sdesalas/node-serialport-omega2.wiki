@@ -4,15 +4,15 @@ Maybe you know this already but embedded devices are designed with such small O/
 
 So some steps to follow:
 
-1. Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules) for some references to fall back on if the steps here fail to go hunky-dory.
+1) Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules) for some references to fall back on if the steps here fail to go hunky-dory.
 
-2. Get Ubuntu 14.04 VM. I used [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Ubuntu 14.04.5](http://releases.ubuntu.com/14.04/), but you can also try a pre-installed [Kubuntu VM](http://www.osboxes.org/kubuntu/) if you want to skip the O/S install.
+2) Get Ubuntu 14.04 VM. I used [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Ubuntu 14.04.5](http://releases.ubuntu.com/14.04/), but you can also try a pre-installed [Kubuntu VM](http://www.osboxes.org/kubuntu/) if you want to skip the O/S install.
 
-3. install build tools
+3) Install build tools
 ```
 $ apt-get install -y subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev
 ```
-4. cross compile the [lede source](https://github.com/WereCatf/source) - tools + toolchain (takes ~ 1hr + 10GB disk space)
+4) Cross-compile the [lede source](https://github.com/WereCatf/source) - tools + toolchain (takes ~ 1hr + 10GB disk space)
 ```
 $ git clone git@github.com:WereCatf/source.git werecatf
 $ cd werecatf/
@@ -20,12 +20,12 @@ $ ./scripts/feeds update -a
 $ make tools/install 
 $ make toolchain/install 
 ```
-5. Install npm. I used npm 2.15.5 (node v4.4.5 is available via `opkg` on the omega). 
+5) Install npm. I used npm 2.15.5 (node v4.4.5 is available via `opkg` on the omega). 
 ```
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
 $ nvm install 4.4.5 32
 ```
-6. do a standard npm install to build from source (remember to target mipsel architecture) 
+6) Do a standard npm install to build from source (remember to target mipsel architecture) 
 ```
 $ cd ../mytest
 $ export CC="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-gcc"
