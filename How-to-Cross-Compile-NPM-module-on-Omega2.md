@@ -1,18 +1,27 @@
-Welcome to the node-serialport-omega2 wiki!
+So, you are here because you want to cross-compile an NPM package for the Omega2. Am I guessing right?
 
-* Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules)
-* Get Ubuntu 14.04 VM
-* install build tools
-* cross compile - tools + toolchain (takes ~ 1hr + 10GB disk space)
-* npm install build from source
+You've tried to 'npm install' something on the tiny Omega2 that has C++ source code bindings and it doesnt work. Bummer! Did you figure out why? Maybe you know this already but embedded devices are built to have such small O/S profiles that common build tools (like make, gcc and gcpp compilers etc) don't work on them. What you are supposed to do is go to an alternative more-powerful computer running a standard linux operating system (like Ubuntu), download a bunch of tools, and compile the compilers for the embedded system, then use the resulting compilers (specially built to produce binaries for the embedded system) and compile your npm module, then copy it over to the Omega2. 
 
+So some steps to follow:
+
+1. Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules) for some references to fall back on if the steps here fail to go hunky-dory.
+
+2. Get Ubuntu 14.04 VM. I used [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Ubuntu 14.04.5](http://releases.ubuntu.com/14.04/), but you can also try a pre-installed [Kubuntu VM](http://www.osboxes.org/kubuntu/) if you want to skip the O/S install.
+
+3. install build tools
 ```
 $ apt-get install -y subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev
+```
+* cross compile the [lede source](https://github.com/WereCatf/source) - tools + toolchain (takes ~ 1hr + 10GB disk space)
+```
 $ git clone git@github.com:WereCatf/source.git werecatf
 $ cd werecatf/
 $ ./scripts/feeds update -a
 $ make tools/install 
 $ make toolchain/install 
+```
+* npm install build from source
+```
 $ cd ../mytest
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
 $ nvm install 4.4.5 32
