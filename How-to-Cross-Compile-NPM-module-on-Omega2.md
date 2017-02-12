@@ -33,3 +33,5 @@ $ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gc
 $ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
 $ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbose
 ```
+
+If this is all too much for you try adding an issue to this repo (with package and version). If I have some spare time I'll try doing the cross-compilation in my Ubuntu VM. 
