@@ -1,6 +1,6 @@
 So, you are here because you want to cross-compile an NPM package for the Omega2. Am I guessing right? You've tried to `npm install` something on the tiny Omega2 and its fallen over with some weird `node-gyp` error. Bummer! Did you figure out why? 
 
-Maybe you know this already but embedded devices are built to have such small O/S profiles that common build tools (like make, gcc and gcpp compilers etc) don't work on them. What you are supposed to do is go to an alternative more-powerful computer running a standard linux operating system (like Ubuntu), download a bunch of tools, and compile the compilers for the embedded system, then use the resulting compilers (specially built to produce binaries for the embedded system) and compile your npm module, then copy it over to the Omega2. 
+Maybe you know this already but embedded devices are designed with such small O/S profiles that common build tools (like make, gcc and gcpp compilers etc) don't work on them. What you are supposed to do is go to an alternative more-powerful computer running a standard linux operating system (like Ubuntu), download a bunch of tools, and compile the compilers for the embedded system, then use the resulting compilers (specially built to produce binaries for the embedded system) and compile your npm module, then copy it over to the Omega2. 
 
 So some steps to follow:
 
