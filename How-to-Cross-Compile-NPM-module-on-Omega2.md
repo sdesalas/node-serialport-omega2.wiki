@@ -10,7 +10,7 @@ So some steps to follow:
 
 3) Install build tools
 ```
-$ apt-get install -y subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev
+$ sudo apt-get install -y subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev
 ```
 4) Cross-compile the [lede source](https://github.com/WereCatf/source) - tools + toolchain (takes ~ 1hr + 10GB disk space)
 ```
@@ -27,7 +27,8 @@ $ nvm install 4.4.5 32
 ```
 6) Do a standard npm install to build from source (remember to target mipsel architecture) 
 ```
-$ cd ../mytest
+$ cd ..
+$ mkdir mytest && cd mytest
 $ export CC="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-gcc"
 $ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-g++"
 $ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
