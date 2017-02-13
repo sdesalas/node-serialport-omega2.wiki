@@ -52,4 +52,4 @@ serialport.on('data', function() {
 })
 ```
 
-If this is all too much for you try adding an issue to this repo (with package and version). If I have some spare time I'll try doing the cross-compilation in my Ubuntu VM. 
+If this is all too much for you you can ask nicely (by adding an issue to this repo for example, with package and version) and if I have some spare time I'll try doing the cross-compilation in my Ubuntu VM. 
