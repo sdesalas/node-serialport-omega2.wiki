@@ -36,7 +36,7 @@ $ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gc
 $ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
 $ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbose
 ```
-7) Test it out! You'll have to work out a simple test for your npm package. I put a [blinkie](https://www.arduino.cc/en/tutorial/blink) with [serial output](https://www.arduino.cc/en/Serial/Print) on my Arduino Dock on `/dev/ttyS2`)and run a simple nodeJS script as follows:
+7) Test it out! You'll have to work out a simple test for your npm package. I put a [blinkie](https://www.arduino.cc/en/tutorial/blink) with [serial output](https://www.arduino.cc/en/Serial/Print) on my Arduino Dock (connected on `/dev/ttyS2`) and run a simple nodeJS script as follows:
 
 ```
 // serialtest.js
