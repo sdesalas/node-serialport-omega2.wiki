@@ -1,6 +1,8 @@
 So, you are here because you want to cross-compile an NPM package for the Omega2. Am I guessing right? You've tried to `npm install` something on the tiny Omega2 and its fallen over with some weird `node-gyp` error. Bummer! Did you figure out why? 
 
-Maybe you know this already but embedded devices are designed with such small profiles that common build tools (like make, gcc and gcpp compilers etc) don't work on them. What you are supposed to do is go to an alternative more-powerful computer running a standard linux operating system (like Ubuntu), download a bunch of tools, and compile the compilers for the embedded system, then use the resulting compilers (specially built to produce binaries for the embedded system) to *cross-compile* your npm module (on the more powerful machine), and copy it over to the Omega2. 
+Maybe you know this already but embedded devices are designed with such small profiles that common build tools (like make, gcc and g++ compilers etc) don't work on them. 
+
+What you are *supposed* to do is go to an alternative more-powerful computer running a standard linux operating system (like Ubuntu), download a bunch of tools, and compile the compilers for the embedded system, then use the resulting compilers (specially built to produce binaries for the embedded system) to *cross-compile* your npm module (on the more powerful machine), and copy it over to the Omega2. 
 
 So some steps to follow:
 
@@ -33,6 +35,21 @@ $ export CC="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc
 $ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-g++"
 $ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
 $ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbose
+```
+7) Test it out! Put a [blinkie](https://www.arduino.cc/en/tutorial/blink) with [serial output](https://www.arduino.cc/en/Serial/Print) on your serial device (I used the Arduino Dock on `/dev/ttyS2`). Then run your node js code, here is an example:
+
+```
+// serialtest.js
+var SerialPort = require("serialport").SerialPort
+var serialPort = new SerialPort("/dev/tty-usbserial1", {
+  baudrate: 9600
+});
+serialport.on('open', function() {
+ console.log('it works!');
+});
+serialport.on('data', function() {
+  console.log(data);
+})
 ```
 
 If this is all too much for you try adding an issue to this repo (with package and version). If I have some spare time I'll try doing the cross-compilation in my Ubuntu VM. 
