@@ -41,7 +41,7 @@ $ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbos
 ```
 // serialtest.js
 var SerialPort = require("serialport").SerialPort
-var serialPort = new SerialPort("/dev/tty-usbserial1", {
+var serialPort = new SerialPort("/dev/ttyS2", {
   baudrate: 9600
 });
 serialport.on('open', function() {
