@@ -31,9 +31,9 @@ $ nvm install 4.4.5 32
 ```
 $ cd ..
 $ mkdir mytest && cd mytest
-$ export CC="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-gcc"
-$ export CXX="/home/ubuntu/compile/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-g++"
-$ export STAGING_DIR="/home/ubuntu/compile/werecatf/staging_dir"
+$ export CC="/path/to/folder/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-gcc"
+$ export CXX="/path/to/folder/werecatf/staging_dir/toolchain-mipsel_24kc_gcc-5.4.0_musl-1.1.16/bin/mipsel-openwrt-linux-g++"
+$ export STAGING_DIR="/path/to/folder/werecatf/staging_dir"
 $ npm install --target_arch=mipsel --build-from-source serialport@3.0.0 --verbose
 ```
 7) Test it out! You'll have to work out a simple test for your npm package. I put a [blinkie](https://www.arduino.cc/en/tutorial/blink) with [serial output](https://www.arduino.cc/en/Serial/Print) on my Arduino Dock (connected on `/dev/ttyS2`) and run a simple nodeJS script as follows:
