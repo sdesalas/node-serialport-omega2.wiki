@@ -16,7 +16,7 @@ $ sudo apt-get install -y subversion build-essential libncurses5-dev zlib1g-dev 
 ```
 4) Cross-compile the [lede source](https://github.com/WereCatf/source) - tools + toolchain (takes ~ 1hr + 10GB disk space)
 ```
-$ git clone git@github.com:WereCatf/source.git werecatf
+$ git clone https://github.com/WereCatf/source.git werecatf
 $ cd werecatf/
 $ ./scripts/feeds update -a
 $ make tools/install 
