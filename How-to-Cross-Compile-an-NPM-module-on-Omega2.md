@@ -26,6 +26,7 @@ $ make toolchain/install
 If you have special C header requirements (`libusb` or `libubdev` for example) you might also want to run `make` for packages.
 
 ```
+$ ./scripts/feeds install libudev
 $ make packages/compile
 ```
 
