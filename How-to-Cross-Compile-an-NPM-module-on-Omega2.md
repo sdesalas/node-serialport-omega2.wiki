@@ -23,7 +23,7 @@ $ make tools/install
 $ make toolchain/install 
 ```
 
-If you have special C header requirements (`libusb` or `libubdev` for example) you might also want to run `make` for packages.
+If you have special C header requirements (`libusb` or `libudev` for example) you might also want to run `make` for packages.
 
 ```
 $ ./scripts/feeds list | grep libudev
