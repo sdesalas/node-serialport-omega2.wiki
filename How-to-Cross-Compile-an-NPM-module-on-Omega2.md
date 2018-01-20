@@ -26,9 +26,9 @@ $ make toolchain/install
 If you have special C header requirements (`libusb` or `libubdev` for example) you might also want to run `make` for packages.
 
 ```
-$ ./scripts/feeds list | grep hid
-hidapi                                              Library to talk to HID devices
-$ ./scripts/feeds install hidapi
+$ ./scripts/feeds list | grep libudev
+libudev-fbsd                                        Small udev shim for FreeBSD/devd (and other non-systemd)
+$ ./scripts/feeds install libudev-fbsd
 $ make packages/compile
 ```
 
