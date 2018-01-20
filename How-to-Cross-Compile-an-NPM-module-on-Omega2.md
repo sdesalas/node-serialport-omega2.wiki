@@ -27,7 +27,7 @@ If you have special C header requirements (`libusb` or `libudev` for example) yo
 
 ```
 $ ./scripts/feeds list | grep libudev
-libudev-fbsd                                        Small udev shim for FreeBSD/devd (and other non-systemd)
+libudev-fbsd                                Small udev shim for FreeBSD/devd (and other non-systemd)
 $ ./scripts/feeds install libudev-fbsd
 $ make packages/compile
 ```
