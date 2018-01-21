@@ -6,7 +6,7 @@ What you are *supposed* to do is go to an alternative more-powerful computer run
 
 So some steps to follow:
 
-1) Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules) for some references to fall back on if the steps here fail to go hunky-dory.
+1) Read [this](http://community.onion.io/topic/1298/omega2-cross-compiler-and-kernel-sources/5), [this](https://docs.onion.io/omega2-docs/cross-compiling.html) and [this](https://wiki.onion.io/Tutorials/Cross-Compile) and [this](https://github.com/netbeast/docs/wiki/Cross-Compile-NPM-modules) for some references to fall back on if the steps here fail to go hunky-dory.
 
 2) Get Ubuntu 14.04 VM. I used [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and [Ubuntu 14.04.5](http://releases.ubuntu.com/14.04/), but you can also try a pre-installed [Kubuntu VM](http://www.osboxes.org/kubuntu/) if you want to skip the O/S install.
 
